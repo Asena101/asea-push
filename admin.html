@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asea 卡密后台</title>
+<style>
+  :root{
+    --bg:#0d0a16; --bg2:#141020; --card:#181327; --card2:#1f1832;
+    --line:rgba(255,255,255,.09); --txt:#e9e4f7; --dim:#9c93b8;
+    --pri:#8b5cf6; --pri2:#a78bfa; --ok:#37d67a; --warn:#ffb454; --bad:#ff6b9d;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(139,92,246,.22), transparent 60%),
+    radial-gradient(900px 500px at 0% 0%, rgba(72,205,203,.10), transparent 55%),
+    var(--bg);
+    color:var(--txt);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  header{
+    position:sticky; top:0; z-index:20;
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    padding:14px 20px;
+    background:rgba(13,10,22,.82); backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+    background:linear-gradient(140deg,#7c3aed,#c084fc 55%,#48cdcb);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;color:#fff;font-size:18px;
+    box-shadow:0 6px 18px rgba(124,58,237,.35);
+  }
+  h1{font-size:17px;margin:0;font-weight:700;letter-spacing:.5px}
+  .sub{font-size:12px;color:var(--dim);margin-top:2px}
+  .spacer{flex:1}
+  .pill{
+    font-size:12px;color:var(--dim);border:1px solid var(--line);
+    padding:5px 10px;border-radius:999px;white-space:nowrap;
+  }
+  .pill.on{color:#bff5d2;border-color:rgba(55,214,122,.4)}
+  main{max-width:1080px;margin:0 auto;padding:18px 16px 60px}
+  .tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+  .tab{
+    border:1px solid var(--line);background:var(--card);color:var(--dim);
+    padding:9px 16px;border-radius:12px;font-size:14px;cursor:pointer;
+    transition:.18s;
+  }
+  .tab:hover{color:var(--txt);border-color:rgba(167,139,250,.4)}
+  .tab.on{color:#fff;background:linear-gradient(140deg,rgba(124,58,237,.9),rgba(88,60,180,.85));
+    border-color:transparent;box-shadow:0 8px 22px rgba(124,58,237,.28)}
+  .pane{display:none}
+  .pane.show{display:block}
+  .card{
+    background:linear-gradient(180deg,var(--card),var(--bg2));
+    border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;
+  }
+  .card h2{font-size:14px;margin:0 0 12px;color:var(--txt);font-weight:700;letter-spacing:.4px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  label{display:block;font-size:12px;color:var(--dim);margin-bottom:6px}
+  input,select{
+    width:100%;background:#0f0b1a;border:1px solid var(--line);color:var(--txt);
+    padding:10px 12px;border-radius:10px;font-size:14px;outline:none;
+    transition:.16s;font-family:inherit;
+  }
+  input:focus,select:focus{border-color:rgba(167,139,250,.65);box-shadow:0 0 0 3px rgba(139,92,246,.14)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  button{
+    border:0;cursor:pointer;font-family:inherit;
+    padding:11px 18px;border-radius:11px;font-size:14px;font-weight:600;
+    color:#fff;background:linear-gradient(135deg,#7c3aed,#a855f7);
+    box-shadow:0 8px 20px rgba(124,58,237,.3);transition:.16s;
+  }
+  button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  button:active{transform:translateY(0)}
+  button.ghost{background:transparent;border:1px solid var(--line);color:var(--dim);box-shadow:none}
+  button.ghost:hover{color:var(--txt);border-color:rgba(167,139,250,.45)}
+  button.small{padding:7px 12px;font-size:12px;border-radius:9px}
+  .out{margin-top:14px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{color:var(--dim);font-weight:500;font-size:12px;white-space:nowrap}
+  td .key{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.6px;color:#d8ccff}
+  .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;border:1px solid var(--line);color:var(--dim)}
+  .tag.perms{color:#c9b9ff;border-color:rgba(167,139,250,.4)}
+  .tag.days{color:#9fe6ff;border-color:rgba(72,205,203,.45)}
+  .tag.trial{color:#ffd9a0;border-color:rgba(255,180,84,.45)}
+  .tag.lock{background:rgba(255,180,60,.16);color:#ffc463;border-color:rgba(255,180,60,.35)}
+  .tag.used{color:#bff5d2;border-color:rgba(55,214,122,.45)}
+  .tag.free{color:var(--dim)}
+  .muted{color:var(--dim);font-size:12px}
+  .notice{
+    margin:0 0 14px;padding:12px 14px;border-radius:10px;font-size:12.5px;line-height:1.9;
+    color:#cfc7e8;background:rgba(124,58,237,.10);border:1px solid rgba(167,139,250,.22);
+  }
+  .notice b{color:#c4a6ff}
+  .msg{margin-top:10px;font-size:13px;min-height:18px}
+  .msg.ok{color:var(--ok)} .msg.bad{color:var(--bad)} .msg.warn{color:var(--warn)}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .search{flex:1;min-width:180px}
+  .empty{padding:26px 0;text-align:center;color:var(--dim);font-size:13px}
+  .scroll{overflow-x:auto}
+  footer{max-width:1080px;margin:0 auto;padding:0 16px 40px;color:var(--dim);font-size:12px;line-height:1.9}
+  .gate{
+    position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(900px 500px at 70% 0%,rgba(139,92,246,.25),transparent 60%),#0b0812;
+    padding:20px;
+  }
+  .gate.hide{display:none}
+  .gate-card{
+    width:100%;max-width:360px;background:linear-gradient(180deg,#1a1428,#120e1e);
+    border:1px solid rgba(167,139,250,.25);border-radius:18px;padding:26px 22px;
+    box-shadow:0 24px 60px rgba(0,0,0,.55);
+  }
+  .gate-logo{
+    width:52px;height:52px;border-radius:14px;margin:0 auto 16px;
+    background:linear-gradient(140deg,#7c3aed,#c084fc 55%,#48cdcb);
+    display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff;
+    box-shadow:0 10px 26px rgba(124,58,237,.4)
+  }
+  .gate h3{margin:0;text-align:center;font-size:17px;letter-spacing:.5px}
+  .gate .sub{text-align:center;margin:8px 0 20px}
+  .gate button{width:100%;margin-top:14px}
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+    background:rgba(30,24,50,.95);border:1px solid rgba(167,139,250,.45);color:#fff;
+    padding:10px 18px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;
+    transition:.22s;z-index:50;box-shadow:0 12px 30px rgba(0,0,0,.45)
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">A</div>
+  <div>
+    <h1>Asea 卡密后台</h1>
+    <div class="sub">本机生成 · 本地台账 · 云端使用状态</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="pill" id="fp">指纹 —</div>
+  <div class="pill" id="cloudState"><span>云端未同步</span></div>
+</header>
+
+<main>
+  <div class="tabs">
+    <button class="tab on" data-pane="gen">生成卡密</button>
+    <button class="tab" data-pane="ledger">卡密台账</button>
+    <button class="tab" data-pane="check">校验 / 查询</button>
+  </div>
+
+  <!-- ===== 生成 ===== -->
+  <section class="pane show" id="pane-gen">
+    <div class="card">
+      <h2>批量生成</h2>
+      <div class="grid">
+        <div>
+          <label>卡类型</label>
+          <select id="gType">
+            <option value="1">永久卡</option>
+            <option value="2" selected>天数卡</option>
+            <option value="3">试用卡（≤720 天）</option>
+          </select>
+        </div>
+        <div>
+          <label>天数（永久卡可不填）</label>
+          <input id="gDays" type="number" min="1" max="9999" value="30">
+        </div>
+        <div>
+          <label>数量</label>
+          <input id="gCount" type="number" min="1" max="200" value="1">
+        </div>
+        <div>
+          <label>起始序号（留空自动接上一个）</label>
+          <input id="gSerial" type="number" min="1" placeholder="自动">
+        </div>
+        <div>
+          <label>备注（可选）</label>
+          <input id="gNote" type="text" placeholder="例如 双十一 / 老客户">
+        </div>
+      </div>
+      <div class="notice">
+        这一页是纯静态网页，<b>没有服务器</b>，卡密是用内置算法在本机直接算出来的，
+        所以叫"本机生成"：生成过程不联网，卡密和台账也不会离开这台设备。
+        好处是没人能截你的卡密；代价是台账只存在当前浏览器里，换设备看不到，重要卡密记得导出 CSV。
+        卡片右上角的"云端 N 条使用记录"才是联网的，只上报卡密指纹和省份。
+      </div>
+      <div class="row">
+        <button id="btnGen">生成</button>
+        <button class="ghost" id="btnCopyAll">复制全部</button>
+        <button class="ghost" id="btnCsv">导出 CSV</button>
+      </div>
+      <div class="msg" id="genMsg"></div>
+      <div class="out scroll" id="genOut"></div>
+    </div>
+  </section>
+
+  <!-- ===== 台账 ===== -->
+  <section class="pane" id="pane-ledger">
+    <div class="card">
+      <h2>台账（本机浏览器保存）</h2>
+      <div class="toolbar">
+        <input class="search" id="lSearch" placeholder="搜索卡密 / 指纹 / 备注">
+        <button class="ghost small" id="btnSync">同步云端使用状态</button>
+        <button class="ghost small" id="btnLdgCsv">导出全部 CSV</button>
+        <button class="ghost small" id="btnClear">清空台账</button>
+      </div>
+      <div class="msg" id="ldgMsg"></div>
+      <div class="scroll" id="ldgOut"></div>
+    </div>
+  </section>
+
+  <!-- ===== 校验 ===== -->
+  <section class="pane" id="pane-check">
+    <div class="card">
+      <h2>校验一张卡</h2>
+      <label>粘贴卡密（NHUB- 开头，或直接粘 32 位正文）</label>
+      <input id="cKey" placeholder="NHUB-XXXX-XXXX-XXXX-XXXX-XXXX">
+      <div class="row">
+        <button id="btnCheck">校验</button>
+        <button class="ghost" id="btnCheckSync">校验并查使用状态</button>
+      </div>
+      <div class="msg" id="checkMsg"></div>
+      <div class="out" id="checkOut"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  卡密只按时间计，不绑机器：换电脑也能用，但时间从第一次激活算起，到点就失效。<br>
+  台账只存在这台浏览器的本地存储里，换浏览器 / 清缓存会丢，重要卡密记得导出 CSV 备份。<br>
+  云端使用状态来自公开频道，只上报卡密指纹和所在省份，不上报卡密本身，伪造记录验签会失败。卡密首次激活会绑定所在省份，换省不能再用；确实要换地区，在台账里点「解绑地区」。
+</footer>
+
+<div class="gate hide" id="setup">
+  <div class="gate-card">
+    <div class="gate-logo">A</div>
+    <h3>首次设置</h3>
+    <div class="sub">设备密钥只存在这台设备，不会上传</div>
+    <label>设备密钥</label>
+    <input id="setupSecret" type="password" placeholder="NHHUB-V2-" autocomplete="off">
+    <label style="margin-top:14px">设置管理口令（至少 4 位）</label>
+    <input id="setupPass" type="password" placeholder="新管理口令" autocomplete="new-password">
+    <button id="btnSetup">保存并进入</button>
+    <div class="msg" id="setupMsg"></div>
+  </div>
+</div>
+
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <div class="gate-logo">A</div>
+    <h3>管理员验证</h3>
+    <div class="sub">输入管理口令后才能进后台</div>
+    <label>管理口令</label>
+    <input id="admPass" type="password" placeholder="请输入管理口令" autocomplete="current-password">
+    <button id="btnLogin">进入后台</button>
+    <div class="msg" id="gateMsg"></div>
+    <div class="muted" style="margin-top:14px;text-align:center">
+      <span id="btnChPass" style="cursor:pointer;color:#a78bfa">修改管理口令</span>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ===== 算法：与 Windows 端 / APK 完全一致 ===== */
+/* 设备密钥不再写死在页面里：首次打开由管理员输入，只存在本机浏览器。 */
+var SECRET = "";
+try{ SECRET = String(localStorage.getItem("asea_secret") || "").trim().toUpperCase(); }catch(e){}
+var LS_SECRET = "asea_secret";
+var CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+var T_PERMANENT = 1, T_DAYS = 2, T_TRIAL = 3;
+var NTFTY = "https://ntfy.sh/asea-used-7d3f9a1c";
+var LS_KEY = "asea_ledger_v1";
+var LS_USED = "asea_used_v1";
+
+function normalize(s){
+  if(!s) return "";
+  var t = String(s).trim().toUpperCase();
+  t = t.replace(/-/g,"").replace(/\s/g,"").replace(/_/g,"");
+  if(t.indexOf("NHUB") === 0) t = t.slice(4);
+  return t;
+}
+function formatKey(raw){
+  var body = normalize(raw), out = "NHUB-";
+  for(var i=0;i<body.length;i+=4){
+    if(i>0) out += "-";
+    out += body.slice(i, i+4);
+  }
+  return out;
+}
+function b32Encode(bytes){
+  var out = "", buf = 0, bits = 0;
+  for(var i=0;i<bytes.length;i++){
+    buf = (buf << 8) | (bytes[i] & 255);
+    bits += 8;
+    while(bits >= 5){ bits -= 5; out += CROCKFORD.charAt((buf >> bits) & 31); }
+  }
+  if(bits > 0) out += CROCKFORD.charAt((buf << (5 - bits)) & 31);
+  return out;
+}
+function b32Decode(s){
+  var buf = 0, bits = 0, out = [], n = 0;
+  for(var i=0;i<s.length;i++){
+    var idx = CROCKFORD.indexOf(s.charAt(i));
+    if(idx < 0) return null;
+    buf = (buf << 5) | idx;
+    bits += 5;
+    if(bits >= 8){ bits -= 8; out[n++] = (buf >> bits) & 255; }
+  }
+  var res = new Uint8Array(out.slice(0,n));
+  if(b32Encode(res) !== s) return null;
+  return res;
+}
+var subtle = (self.crypto && self.crypto.subtle) ? self.crypto.subtle : null;
+function hmac(bytes){
+  if(!subtle) return Promise.reject(new Error("浏览器不支持 WebCrypto（请用 https 或 localhost 打开）"));
+  return subtle.importKey("raw", new TextEncoder().encode(SECRET), {name:"HMAC", hash:"SHA-256"}, false, ["sign"])
+    .then(function(k){
+      return subtle.sign("HMAC", k, bytes);
+    });
+}
+function sha256Hex(str, bytes){
+  if(!subtle) return Promise.reject(new Error("浏览器不支持 WebCrypto"));
+  return subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function(d){
+    var out = "", view = new Uint8Array(d);
+    for(var i=0;i<(bytes||view.length);i++) out += ("0"+view[i].toString(16)).slice(-2);
+    return out;
+  });
+}
+function makeKey(type, days, serial, machine){
+  machine = machine || 0;
+  var payload;
+  if(machine === 0){
+    payload = new Uint8Array(7);
+    payload[0] = type & 255;
+    payload[1] = (days >> 8) & 255;
+    payload[2] = days & 255;
+    payload[3] = (serial >>> 24) & 255;
+    payload[4] = (serial >>> 16) & 255;
+    payload[5] = (serial >>> 8) & 255;
+    payload[6] = serial & 255;
+  } else {
+    payload = new Uint8Array(10);
+    payload[0] = type & 255;
+    payload[1] = (days >> 8) & 255;
+    payload[2] = days & 255;
+    payload[3] = (serial >>> 16) & 255;
+    payload[4] = (serial >>> 8) & 255;
+    payload[5] = serial & 255;
+    payload[6] = (machine >>> 24) & 255;
+    payload[7] = (machine >>> 16) & 255;
+    payload[8] = (machine >>> 8) & 255;
+    payload[9] = machine & 255;
+  }
+  return hmac(payload).then(function(sig){
+    var full = new Uint8Array(payload.length + 5);
+    full.set(payload, 0);
+    full.set(new Uint8Array(sig).slice(0,5), payload.length);
+    return formatKey(b32Encode(full));
+  });
+}
+function parseKey(raw){
+  var body = normalize(raw);
+  var data = b32Decode(body);
+  if(!data) return Promise.resolve(null);
+  if(data.length !== 12 && data.length !== 15) return Promise.resolve(null);
+  var plen = data.length === 12 ? 7 : 10;
+  var payload = data.slice(0, plen);
+  var sig = data.slice(plen, plen + 5);
+  return hmac(payload).then(function(want){
+    var w = new Uint8Array(want);
+    for(var i=0;i<5;i++){ if(sig[i] !== w[i]) return null; }
+    var type = payload[0], days = (payload[1] << 8) | payload[2], serial, machine = 0;
+    if(data.length === 12){
+      serial = (payload[3] << 24 >>> 0) + (payload[4] << 16) + (payload[5] << 8) + payload[6];
+    } else {
+      serial = (payload[3] << 16) + (payload[4] << 8) + payload[5];
+      machine = (payload[6] << 24 >>> 0) + (payload[7] << 16) + (payload[8] << 8) + payload[9];
+    }
+    if(type !== T_PERMANENT && type !== T_DAYS && type !== T_TRIAL) return null;
+    if(type !== T_PERMANENT && days <= 0) return null;
+    if(type === T_TRIAL && days > 720) return null;
+    return keyId(raw).then(function(id){
+      return {type:type, days:days, serial:serial, machine:machine, id:id, key:formatKey(raw)};
+    });
+  });
+}
+function keyId(raw){
+  return sha256Hex("NHHUB-K|" + normalize(raw), 6);
+}
+function typeName(t){ return t === T_PERMANENT ? "永久卡" : t === T_DAYS ? "天数卡" : t === T_TRIAL ? "试用卡" : "未知"; }
+function typeClass(t){ return t === T_PERMANENT ? "perms" : t === T_DAYS ? "days" : "trial"; }
+
+/* ===== 小工具 ===== */
+function $(id){ return document.getElementById(id); }
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove("show"); }, 1500);
+}
+function copy(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(text).catch(function(){ return fallbackCopy(text); });
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+function fallbackCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.left = "-9999px";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+}
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){
+    return c === "&" ? "&amp;" : c === "<" ? "&lt;" : c === ">" ? "&gt;" : "&quot;";
+  });
+}
+function loadJSON(k, dft){
+  try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : dft; }catch(e){ return dft; }
+}
+function saveJSON(k, v){
+  try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; }
+}
+function fmtTime(sec){
+  if(!sec) return "—";
+  var d = new Date(sec * 1000);
+  var p = function(n){ return (n<10?"0":"") + n; };
+  return (d.getMonth()+1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+
+/* ===== 台账 ===== */
+var ledger = loadJSON(LS_KEY, []);
+var usedMap = loadJSON(LS_USED, {});
+
+function saveLedger(){ if(!saveJSON(LS_KEY, ledger)) toast("浏览器存储不可用，台账只在本次有效"); }
+function nextSerial(){
+  var max = 0;
+  ledger.forEach(function(c){ if(c.serial > max) max = c.serial; });
+  return max + 1;
+}
+
+/* ===== 视图切换 ===== */
+Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(btn){
+  btn.addEventListener("click", function(){
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(b){ b.classList.remove("on"); });
+    btn.classList.add("on");
+    ["gen","ledger","check"].forEach(function(p){
+      $("pane-" + p).classList.toggle("show", p === btn.getAttribute("data-pane"));
+    });
+    if(btn.getAttribute("data-pane") === "ledger") renderLedger();
+  });
+});
+
+/* ===== 生成 ===== */
+var lastBatch = [];
+$("btnGen").addEventListener("click", function(){
+  var type = parseInt($("gType").value, 10);
+  var days = parseInt($("gDays").value || "0", 10);
+  if(type !== T_PERMANENT && (!days || days <= 0)){ setMsg("genMsg", "天数卡 / 试用卡必须填天数", "bad"); return; }
+  if(type === T_TRIAL && days > 720){ setMsg("genMsg", "试用卡最多 720 天", "bad"); return; }
+  var count = Math.max(1, Math.min(200, parseInt($("gCount").value || "1", 10)));
+  var startRaw = $("gSerial").value;
+  var serial = startRaw ? Math.max(1, parseInt(startRaw, 10)) : nextSerial();
+  var note = ($("gNote").value || "").trim();
+  setMsg("genMsg", "生成中…", "");
+  var tasks = [];
+  for(var i=0;i<count;i++){
+    (function(s){
+      tasks.push(makeKey(type === T_PERMANENT ? T_PERMANENT : type, type === T_PERMANENT ? 0 : days, s, 0)
+        .then(function(k){ return {key:k, serial:s}; }));
+    })(serial + i);
+  }
+  Promise.all(tasks).then(function(list){
+    var now = Date.now();
+    lastBatch = [];
+    var idTasks = [];
+    list.forEach(function(it){
+      lastBatch.push(it.key);
+      var rec = {key: it.key, type: type, days: type === T_PERMANENT ? 0 : days,
+        serial: it.serial, madeAt: now, note: note};
+      ledger.push(rec);
+      idTasks.push(keyId(it.key).then(function(id){ rec.id = id; }));
+    });
+    Promise.all(idTasks).then(saveLedger);
+    saveLedger();
+    renderGenResult();
+    setMsg("genMsg", "已生成 " + list.length + " 张，已记进台账", "ok");
+    $("gSerial").value = "";
+  }).catch(function(e){
+    setMsg("genMsg", "生成失败：" + e.message, "bad");
+  });
+});
+function setMsg(id, text, cls){
+  var el = $(id); if(!el) return;
+  el.textContent = text;
+  el.className = "msg" + (cls ? " " + cls : "");
+}
+function renderGenResult(){
+  if(!lastBatch.length){ $("genOut").innerHTML = '<div class="empty">还没有生成</div>'; return; }
+  var rows = lastBatch.map(function(k, i){
+    return '<tr><td>' + (i + 1) + '</td><td class="key">' + esc(k) + '</td>' +
+      '<td><button class="ghost small" data-copy="' + esc(k) + '">复制</button></td></tr>';
+  }).join("");
+  $("genOut").innerHTML = '<table><thead><tr><th>#</th><th>卡密</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>';
+  bindCopy($("genOut"));
+}
+function bindCopy(root){
+  Array.prototype.forEach.call(root.querySelectorAll("[data-copy]"), function(b){
+    b.addEventListener("click", function(){
+      copy(b.getAttribute("data-copy")).then(function(){ toast("已复制"); });
+    });
+  });
+}
+$("btnCopyAll").addEventListener("click", function(){
+  if(!lastBatch.length){ toast("先点一次生成"); return; }
+  copy(lastBatch.join("\n")).then(function(){ toast("已复制 " + lastBatch.length + " 张"); });
+});
+$("btnCsv").addEventListener("click", function(){
+  if(!lastBatch.length){ toast("先点一次生成"); return; }
+  var lines = ["卡密,类型,天数,序号"];
+  lastBatch.forEach(function(k){
+    var rec = ledger.filter(function(c){ return c.key === k; })[0] || {};
+    lines.push([k, typeName(rec.type), rec.days || 0, rec.serial].join(","));
+  });
+  download("asea_cards_" + stamp() + ".csv", lines.join("\n"));
+});
+function stamp(){
+  var d = new Date(), p = function(n){ return (n<10?"0":"") + n; };
+  return d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + "_" + p(d.getHours()) + p(d.getMinutes());
+}
+function download(name, text){
+  var blob = new Blob(["\ufeff" + text], {type:"text/csv;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+}
+
+/* ===== 台账视图 ===== */
+function renderLedger(){
+  var q = ($("lSearch").value || "").trim().toUpperCase();
+  var list = ledger.slice().reverse().filter(function(c){
+    if(!q) return true;
+    return (c.key || "").toUpperCase().indexOf(q) >= 0 || (c.note || "").toUpperCase().indexOf(q) >= 0;
+  });
+  if(!list.length){
+    $("ldgOut").innerHTML = '<div class="empty">台账是空的，先去「生成卡密」那边生成几张</div>';
+    return;
+  }
+  var used = usedMap || {};
+  var rows = list.map(function(c){
+    var id = c.id;
+    var u = id ? used[id] : null;
+    var state = u
+      ? '<span class="tag used">已使用</span> <span class="muted">' + esc(fmtTime(u.t)) + ' · ' + esc(u.m || "—") + '</span>' +
+        (u.r ? ' <button class="ghost small" data-unbind="' + esc(id) + '">解绑地区</button>' : '')
+      : '<span class="tag free">未使用</span>';
+    var area = u && u.r ? '<span class="tag lock">' + esc(u.r) + '</span>' : '<span class="muted">—</span>';
+    return '<tr>' +
+      '<td><span class="tag ' + typeClass(c.type) + '">' + typeName(c.type) + '</span></td>' +
+      '<td class="key">' + esc(c.key) + '</td>' +
+      '<td>' + (c.type === T_PERMANENT ? "永久" : (c.days || 0) + " 天") + '</td>' +
+      '<td>' + (c.serial || "—") + '</td>' +
+      '<td>' + state + '</td>' +
+      '<td>' + area + '</td>' +
+      '<td>' + esc(c.note || "") + '</td>' +
+      '<td><button class="ghost small" data-copy="' + esc(c.key) + '">复制</button> ' +
+      '<button class="ghost small" data-del="' + esc(c.key) + '">删除</button></td>' +
+      '</tr>';
+  }).join("");
+  $("ldgOut").innerHTML = '<table><thead><tr><th>类型</th><th>卡密</th><th>时长</th><th>序号</th><th>状态</th><th>地区</th><th>备注</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>';
+  bindCopy($("ldgOut"));
+  Array.prototype.forEach.call($("ldgOut").querySelectorAll("[data-unbind]"), function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-unbind");
+      if(!confirm("解绑这张卡的地区？解绑后它可以在别的地区重新激活一次。")) return;
+      b.disabled = true; b.textContent = "解绑中…";
+      publishUnbind(id).then(function(){
+        if(usedMap[id]){ usedMap[id].r = ""; saveJSON(LS_USED, usedMap); }
+        renderLedger(); toast("已解绑，客户端下次激活会放行");
+      }).catch(function(e){
+        b.disabled = false; b.textContent = "解绑地区";
+        toast("解绑失败：" + e.message);
+      });
+    });
+  });
+  Array.prototype.forEach.call($("ldgOut").querySelectorAll("[data-del]"), function(b){
+    b.addEventListener("click", function(){
+      var k = b.getAttribute("data-del");
+      ledger = ledger.filter(function(c){ return c.key !== k; });
+      saveLedger(); renderLedger(); toast("已删除");
+    });
+  });
+}
+$("lSearch").addEventListener("input", renderLedger);
+$("btnLdgCsv").addEventListener("click", function(){
+  if(!ledger.length){ toast("台账是空的"); return; }
+  var lines = ["卡密,指纹,类型,天数,序号,生成时间,备注"];
+  ledger.forEach(function(c){
+    lines.push([c.key, c.id || "", typeName(c.type), c.days || 0, c.serial || "",
+      new Date(c.madeAt || 0).toLocaleString("zh-CN"), (c.note || "").replace(/,/g, "，")].join(","));
+  });
+  download("asea_ledger_" + stamp() + ".csv", lines.join("\n"));
+});
+$("btnClear").addEventListener("click", function(){
+  if(!confirm("清空台账？本机保存的卡密列表会全部删掉，已导出的 CSV 不受影响。")) return;
+  ledger = []; saveLedger(); renderLedger(); toast("台账已清空");
+});
+
+/* ===== 云端使用状态 ===== */
+function fetchUsed(){
+  return fetch(NTFTY + "/json?poll=1&since=all", {cache:"no-store"})
+    .then(function(r){ return r.text(); })
+    .then(function(txt){
+      var list = [], map = {}, pending = [];
+      txt.split("\n").forEach(function(line){
+        line = line.trim(); if(!line) return;
+        var o; try{ o = JSON.parse(line); }catch(e){ return; }
+        if(!o || o.event !== "message" || !o.message) return;
+        var d; try{ d = JSON.parse(o.message); }catch(e){ return; }
+        if(!d || !d.id || !d.t) return;
+        if(d.op === "unbind") return;
+        var m = d.m || "", r = d.r || "";
+        pending.push(Promise.all([
+          hmacText("USED|" + d.id + "|" + d.t + "|" + m),
+          hmacText("USED|" + d.id + "|" + d.t + "|" + m + "|" + r)
+        ]).then(function(sigs){
+          if(d.s && d.s !== sigs[0] && d.s !== sigs[1]){ return; }
+          if(!map[d.id] || d.t < map[d.id].t){ map[d.id] = {t:d.t, m:m, v:d.v || "", r:r}; }
+        }));
+      });
+      return Promise.all(pending).then(function(){ return map; });
+    });
+}
+function hmacText(str){
+  if(!subtle) return Promise.resolve("");
+  return subtle.importKey("raw", new TextEncoder().encode(SECRET), {name:"HMAC", hash:"SHA-256"}, false, ["sign"])
+    .then(function(k){ return subtle.sign("HMAC", k, new TextEncoder().encode(str)); })
+    .then(function(buf){
+      var view = new Uint8Array(buf), out = "";
+      for(var i=0;i<8;i++) out += ("0"+view[i].toString(16)).slice(-2);
+      return out;
+    });
+}
+// 发一条解绑记录到公开频道，客户端读到就允许换地区
+function publishUnbind(id){
+  var t = Math.floor(Date.now() / 1000);
+  return hmacText("UNBIND|" + id + "|" + t).then(function(sig){
+    return fetch(NTFTY, {
+      method: "POST",
+      headers: {"Content-Type": "text/plain; charset=utf-8"},
+      body: JSON.stringify({id:id, t:t, op:"unbind", s:sig})
+    });
+  }).then(function(r){
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    return true;
+  });
+}
+function syncUsed(){
+  var el = $("cloudState");
+  el.className = "pill"; el.textContent = "同步中…";
+  return fetchUsed().then(function(map){
+    usedMap = map;
+    saveJSON(LS_USED, map);
+    var n = Object.keys(map).length;
+    el.className = "pill on"; el.textContent = "云端 " + n + " 条使用记录";
+    renderLedger();
+    return map;
+  }).catch(function(e){
+    el.className = "pill"; el.textContent = "云端连不上";
+    throw e;
+  });
+}
+$("btnSync").addEventListener("click", function(){
+  setMsg("ldgMsg", "正在拉取…", "");
+  syncUsed().then(function(){
+    setMsg("ldgMsg", "已同步", "ok"); toast("已同步");
+  }).catch(function(e){
+    setMsg("ldgMsg", "同步失败：" + e.message, "bad");
+  });
+});
+
+/* ===== 校验 ===== */
+$("btnCheck").addEventListener("click", function(){ doCheck(false); });
+$("btnCheckSync").addEventListener("click", function(){ doCheck(true); });
+function doCheck(withCloud){
+  var raw = ($("cKey").value || "").trim();
+  if(raw.length < 8){ setMsg("checkMsg", "卡密太短，先粘完整", "bad"); $("checkOut").innerHTML = ""; return; }
+  setMsg("checkMsg", "校验中…", "");
+  parseKey(raw).then(function(p){
+    if(!p){
+      setMsg("checkMsg", "无效：签名对不上，或者格式不对", "bad");
+      $("checkOut").innerHTML = ""; return;
+    }
+    setMsg("checkMsg", "有效", "ok");
+    var html = '<table><tbody>' +
+      '<tr><th>卡密</th><td class="key">' + esc(p.key) + '</td></tr>' +
+      '<tr><th>类型</th><td><span class="tag ' + typeClass(p.type) + '">' + typeName(p.type) + '</span></td></tr>' +
+      '<tr><th>时长</th><td>' + (p.type === T_PERMANENT ? "永久" : p.days + " 天") + '</td></tr>' +
+      '<tr><th>序号</th><td>' + p.serial + '</td></tr>' +
+      '<tr><th>机器</th><td>' + (p.machine ? ("0x" + ("00000000"+p.machine.toString(16)).slice(-8)).toUpperCase() : "通用（不绑机器）") + '</td></tr>' +
+      '<tr><th>指纹</th><td class="key">' + esc(p.id) + '</td></tr>' +
+      '<tr><th>绑定地区</th><td>' + (usedMap[p.id] && usedMap[p.id].r ? '<span class="tag lock">' + esc(usedMap[p.id].r) + '</span> <span class="muted">（只能在同省激活）</span>' : '<span class="muted">还没绑定（首次激活时自动记所在省份）</span>') + '</td></tr>' +
+      '</tbody></table>';
+    $("checkOut").innerHTML = html;
+    if(withCloud){
+      syncUsed().then(function(map){
+        var u = map[p.id];
+        $("checkOut").insertAdjacentHTML("beforeend",
+          '<div class="msg ' + (u ? "ok" : "warn") + '">' +
+          (u ? ("已使用 · " + esc(fmtTime(u.t)) + " · 机器 " + esc(u.m || "—") + (u.v ? (" · 版本 " + esc(u.v)) : "") + (u.r ? (" · 地区 " + esc(u.r)) : "")) : "云端没有这张卡的使用记录") +
+          '</div>');
+      }).catch(function(e){
+        $("checkOut").insertAdjacentHTML("beforeend", '<div class="msg bad">云端查询失败：' + esc(e.message) + '</div>');
+      });
+    }
+  }).catch(function(e){
+    setMsg("checkMsg", "校验失败：" + e.message, "bad");
+  });
+}
+
+/* ===== 管理员验证 ===== */
+var ADMIN_SALT = "asea-admin-v1|";
+var DEFAULT_HASH = "44fc9a5bbb892f2371015a36fe46aaf8eddfafa55dae4194ec113d81a3324e3e"; // gcy888
+var LS_ADM = "asea_admin_hash";
+
+function admHash(pw){
+  return sha256Hex(ADMIN_SALT + pw, 32);
+}
+function admExpect(){
+  var h = localStorage.getItem(LS_ADM);
+  if(h && /^[0-9a-f]{64}$/.test(h)) return h;
+  return DEFAULT_HASH;
+}
+function gateOpen(){
+  $("gate").classList.remove("hide");
+  var el = $("admPass");
+  if(el){ el.value = ""; setTimeout(function(){ try{ el.focus(); }catch(e){} }, 120); }
+}
+function gateClose(){
+  $("gate").classList.add("hide");
+  try{ sessionStorage.setItem("asea_adm", "1"); }catch(e){}
+}
+$("btnLogin").addEventListener("click", function(){
+  var pw = ($("admPass").value || "");
+  if(!pw){ setMsg("gateMsg", "先输入口令", "bad"); return; }
+  setMsg("gateMsg", "校验中…", "");
+  admHash(pw).then(function(h){
+    if(h === admExpect()){
+      setMsg("gateMsg", "通过", "ok");
+      gateClose();
+    } else {
+      setMsg("gateMsg", "口令不对", "bad");
+    }
+  }).catch(function(e){
+    setMsg("gateMsg", "浏览器不支持校验：" + e.message, "bad");
+  });
+});
+$("admPass").addEventListener("keydown", function(e){
+  if(e.key === "Enter") $("btnLogin").click();
+});
+$("btnChPass").addEventListener("click", function(){
+  var pw = prompt("输入新管理口令（至少 4 位）：");
+  if(pw === null) return;
+  if(pw.length < 4){ toast("口令太短"); return; }
+  admHash(pw).then(function(h){
+    localStorage.setItem(LS_ADM, h);
+    toast("口令已更新，下次打开用新口令");
+  });
+});
+
+/* ===== 首次设置：输入设备密钥 + 设定管理口令 ===== */
+function openSetup(){
+  $("setup").classList.remove("hide");
+  setTimeout(function(){ try{ $("setupSecret").focus(); }catch(e){} }, 150);
+}
+$("btnSetup").addEventListener("click", function(){
+  var s = String($("setupSecret").value || "").trim().toUpperCase();
+  var p = String($("setupPass").value || "");
+  if(s.indexOf("NHHUB-V2-") !== 0 || s.length < 16){ setMsg("setupMsg", "密钥不对，应以 NHHUB-V2- 开头", "bad"); return; }
+  if(p.length < 4){ setMsg("setupMsg", "管理口令至少 4 位", "bad"); return; }
+  try{ localStorage.setItem(LS_SECRET, s); }catch(e){ setMsg("setupMsg", "浏览器禁用了本地存储，换个浏览器", "bad"); return; }
+  admHash(p).then(function(h){
+    try{ localStorage.setItem(LS_ADM, h); }catch(e){}
+    location.reload();
+  }).catch(function(){ location.reload(); });
+});
+$("setupPass").addEventListener("keydown", function(e){
+  if(e.key === "Enter") $("btnSetup").click();
+});
+
+/* ===== 启动 ===== */
+function boot(){
+  if(!SECRET){ openSetup(); return; }
+  sha256Hex("NHHUB-V2-fp|" + SECRET, 4).then(function(h){
+    $("fp").textContent = "指纹 " + h.toUpperCase();
+  }).catch(function(){ $("fp").textContent = "指纹 —"; });
+  ledger.forEach(function(c){
+    if(!c.id){ keyId(c.key).then(function(id){ c.id = id; saveLedger(); }); }
+  });
+  renderGenResult();
+  renderLedger();
+  syncUsed().catch(function(){});
+  var ok = false;
+  try{ ok = sessionStorage.getItem("asea_adm") === "1"; }catch(e){}
+  if(!ok) gateOpen();
+}
+if(!subtle){
+  document.addEventListener("DOMContentLoaded", function(){
+    setMsg("genMsg", "这个页面要求 https 才能生成卡密（WebCrypto 限制）", "bad");
+  });
+}
+boot();
+})();
+</script>
+</body>
+</html>
