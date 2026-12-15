@@ -1,0 +1,132 @@
+{
+  "notice": "本工具由 <b>Asea</b> 制作，欢迎大家使用，有问题随时进群反馈。<br>没卡密或遇到问题，加 QQ 群 <b>155393721</b>。",
+  "author": "Asea",
+  "features": [
+    {
+      "id": "pet",
+      "name": "透明人物挂件",
+      "desc": "抠好的立绘浮在桌面上，自己浮动，隔一阵随机换一张、随机换位；右键收起",
+      "icon": "pet",
+      "kind": "toggle"
+    },
+    {
+      "id": "douyin",
+      "name": "抖音下载",
+      "desc": "一键下载，下载完自动启动安装",
+      "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/douyin-pc-client/7044145585217083655/releases/297730692/7.2.0/win32-ia32/douyin-downloader-v7.2.0-win32-ia32-49284030a.exe",
+      "icon": "douyin",
+      "file": "douyin_setup.exe",
+      "kind": "download"
+    },
+    {
+      "id": "qq",
+      "name": "下载QQ",
+      "desc": "QQ Windows 官方下载",
+      "url": "https://im.qq.com/pcqq/index.shtml",
+      "icon": "qq"
+    },
+    {
+      "id": "qqrun",
+      "name": "启动QQ",
+      "desc": "M:\\online_game\\QQ\\QQ.exe",
+      "icon": "qq",
+      "kind": "local"
+    },
+    {
+      "id": "wechat",
+      "name": "微信下载",
+      "desc": "微信 Windows 官方下载",
+      "url": "https://windows.weixin.qq.com/",
+      "icon": "wechat"
+    },
+    {
+      "id": "wegame",
+      "name": "WeGame",
+      "desc": "腾讯 WeGame 官方下载",
+      "url": "https://www.wegame.com.cn/",
+      "icon": "wegame"
+    },
+    {
+      "id": "workbuddy",
+      "name": "WorkBuddy",
+      "desc": "腾讯 AI 办公客户端，下载完自动安装",
+      "icon": "buddy",
+      "kind": "workbuddy"
+    },
+    {
+      "id": "romtool",
+      "name": "ROMTOOL",
+      "desc": "内置工具，点击直接启动",
+      "icon": "chip",
+      "kind": "local"
+    },
+    {
+      "id": "afk",
+      "name": "云游戏挂机",
+      "desc": "识别到挂机提示条自动点掉，另加定时轻触防休眠",
+      "icon": "afk",
+      "kind": "toggle"
+    },
+    {
+      "id": "360browser",
+      "name": "360安全浏览器",
+      "desc": "静默下载安装，装完自动启动",
+      "url": "https://down.360safe.com/se/360se_setup.exe",
+      "icon": "browser",
+      "file": "360se_setup.exe",
+      "kind": "app"
+    },
+    {
+      "id": "360zip",
+      "name": "360压缩",
+      "desc": "静默下载安装，装完自动启动",
+      "url": "https://down.360safe.com/360zip_setup.exe",
+      "icon": "zip",
+      "file": "360zip_setup.exe",
+      "kind": "app"
+    },
+    {
+      "id": "dir360",
+      "name": "360 文件夹",
+      "desc": "M:\\online_game\\360 · 点开启动里面的 360",
+      "icon": "browser",
+      "kind": "dir",
+      "dir": "M:\\online_game\\360",
+      "prefer": "360se.exe,360safe.exe,360zip.exe,360压缩.exe"
+    },
+    {
+      "id": "kugourun",
+      "name": "启动酷狗",
+      "desc": "M:\\online_game\\KGMusic\\kugou.exe",
+      "icon": "music",
+      "kind": "local",
+      "path": "M:\\online_game\\KGMusic\\kugou.exe"
+    },
+    {
+      "id": "cloudmusicrun",
+      "name": "启动网易云",
+      "desc": "M:\\online_game\\CloudMusic\\cloudmusic.exe",
+      "icon": "music",
+      "kind": "local",
+      "path": "M:\\online_game\\CloudMusic\\cloudmusic.exe"
+    },
+    {
+      "id": "hotkeypanel",
+      "name": "快捷键",
+      "desc": "Alt+Z 切窗口，开始菜单 / 运行框 / 任务管理器",
+      "icon": "chip",
+      "kind": "panel",
+      "panel": "hot"
+    },
+    {
+      "id": "guardpanel",
+      "name": "进程防杀",
+      "desc": "一键防杀 + 自动拉起，点开就是防杀页",
+      "icon": "shield",
+      "kind": "panel",
+      "panel": "kill"
+    }
+  ],
+  "qq_group": "155393721",
+  "report_url": ""
+}

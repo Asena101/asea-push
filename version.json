@@ -1,0 +1,10 @@
+{
+  "version": "1.2.6",
+  "min_version": "2.5.63",
+  "url": "https://raw.githubusercontent.com/Asena101/asea-push/main/Asea.exe",
+  "notes": "1.2.6 更新源迁到 GitHub（Asena101/asea-push）；界面老版布局；本地启动含酷狗/网易云/360 文件夹；进程防杀含原地守护。",
+  "sha256": "519d53a5b671924355bd34141605259d4055ff626a461e228632f51079d92f8f",
+  "size": 11127808,
+  "kill": false,
+  "line": 2
+}

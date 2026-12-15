@@ -1,0 +1,1 @@
+{"engine":"asea-hotkey","v":"1.0","note":"ASEA 全局热键引擎资源包：组合键默认值 + 引擎校验标记。删除本文件热键即停用，重新下载恢复。","combos":{"switch":"Alt+Tab","menu":"Ctrl+Esc","run":"Win+R","task":"Ctrl+Shift+Esc"},"hooks":["switch"]}
