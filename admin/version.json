@@ -4,5 +4,11 @@
   "size": 66406,
   "sha256": "041dfab3b183bf23bad7b7aa724dc96cdae16c3967d6b9987502cbf0ee324f8c",
   "force": false,
-  "notes": "服务器页新增「检查更新」按钮"
+  "notes": "服务器页新增「检查更新」按钮",
+  "server": {
+    "version": "1.1.6",
+    "file": "AseaCardAdminServer.exe",
+    "size": 5278208,
+    "sha256": "7391110d8f1cc0a119d9df2cd830c3b95aa8c7b8a43d6365fe42bb812b1e1234"
+  }
 }
