@@ -1,8 +1,8 @@
 {
-  "version": "1.1.4",
+  "version": "1.1.5",
   "file": "AseaCardAdmin.apk",
   "size": 66406,
-  "sha256": "299abd430b53d0159012ab17f5c4616635ffacfbf17d086e2ed4c2accc5d13a7",
+  "sha256": "bb855d607cb6eee1d43c39cd73962285049f62a5567a0eb1588931938ebdf4dc",
   "force": false,
-  "notes": "修复多设备同步，更新检查防缓存"
+  "notes": "新增自动刷新：台账10秒、云端1分钟、每5分钟查更新"
 }
