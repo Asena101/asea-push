@@ -1,7 +1,8 @@
 {
-  "version": "1.1.1",
+  "version": "1.1.2",
   "file": "AseaCardAdmin.apk",
   "size": 66406,
-  "sha256": "c54ec7b37b0e48308277bdfb5a4748aee5bf85e9dfcb1e770212ca3f89b73173",
-  "notes": "删除卡密不再被同步回来"
+  "sha256": "8f82f53c88e90875129ce95618f0ea3f87c5feb8f2adc0c4136b8a5804c80f1f",
+  "force": true,
+  "notes": "修复更新卡住，改为多线路下载并显示进度"
 }
