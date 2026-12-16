@@ -1,9 +1,9 @@
 {
-  "version": "1.2.11",
+  "version": "1.2.12",
   "min_version": "1.2.0",
   "url": "https://raw.githubusercontent.com/Asena101/asea-push/main/Asea.exe",
-  "notes": "1.2.11 新增公告页：启动先看公告，输卡密验证通过才进功能中心；公告文字支持多行、字号加大。主界面去掉重复说明行。",
-  "sha256": "fd83e2738f8a286cc7ee983dffb3946e97459c9e5d3271c075e60029f612aff7",
+  "notes": "1.2.12 公告去掉“仅供学习与技术交流/禁止倒卖”那句，默认只显示欢迎语。",
+  "sha256": "bf654bf30afd8bdf3358bd7f7c75ae7fa161561d04ff110b6b25f5a03bcb52d7",
   "size": 11411456,
   "kill": false,
   "line": 2
