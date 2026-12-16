@@ -1,14 +1,14 @@
 {
-  "version": "1.2.0",
+  "version": "1.2.1",
   "file": "AseaCardAdmin.apk",
-  "size": 70502,
-  "sha256": "5a3f93ca4be676bbba277ccd3aaa86f65ef92d23941977b1768bb9945834980b",
+  "size": 562274,
+  "sha256": "0a40171b6b52a4537559c926b95afbc587ec9f86905a8b0fd7e585732a85ec00",
   "force": false,
-  "notes": "全透明界面 + 随机动漫动态背景（樱花/星空/霓虹雨/极光）",
+  "notes": "透明界面 + 4张随机动漫壁纸（12秒自动换）",
   "server": {
-    "version": "1.1.6",
+    "version": "1.2.1",
     "file": "AseaCardAdminServer.exe",
-    "size": 5278208,
-    "sha256": "7391110d8f1cc0a119d9df2cd830c3b95aa8c7b8a43d6365fe42bb812b1e1234"
+    "size": 5781504,
+    "sha256": "3eaa2edb523b1bb9ad455ef4898e15aec4bec237552867d2e85cb82f46c08d87"
   }
 }
