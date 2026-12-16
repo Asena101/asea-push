@@ -1,14 +1,14 @@
 {
-  "version": "1.2.6",
+  "version": "1.2.7",
   "file": "AseaCardAdmin.apk",
   "size": 562274,
-  "sha256": "1d70c7bccb6ecca381bc12f545c7cc67637db6e8392707925e13bb7e7302e844",
-  "force": true,
-  "notes": "打开软件自动同步台账，台账页显示同步状态",
+  "sha256": "933be5839dcea7056fcd89331857e3d35ca553d537bacc6d61dc1a45bc6945e1",
+  "force": false,
+  "notes": "取消强制更新：只弹一次窗，你点才下载；浏览器访问不再弹",
   "server": {
-    "version": "1.2.6",
+    "version": "1.2.7",
     "file": "AseaCardAdminServer.exe",
-    "size": 5786624,
-    "sha256": "0b18662302bd2f37cef7a56fb52b15ea2066c6b82eaa4b5fa2ed4a7a8959ba85"
+    "size": 5787136,
+    "sha256": "6178bc832003c194cb705be1bcd78f66015ec47fecd7645034822a20432d0145"
   }
 }
