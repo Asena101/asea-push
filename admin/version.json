@@ -1,10 +1,10 @@
 {
-  "version": "1.2.4",
+  "version": "1.2.5",
   "file": "AseaCardAdmin.apk",
   "size": 562274,
-  "sha256": "00a113636ad703a79630ed7d3348badc0ab65c9948775a3dfb4da6d734eabede",
+  "sha256": "428a76c2dde1715a37acf7dc2bb332262235c1f3ba7e99bddf772a73ce73a8f0",
   "force": false,
-  "notes": "后台显示本机地区，台账记录生成地",
+  "notes": "有新版本时打开软件直接弹窗，点「立即更新」就行",
   "server": {
     "version": "1.2.4",
     "file": "AseaCardAdminServer.exe",
