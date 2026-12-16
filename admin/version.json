@@ -1,14 +1,14 @@
 {
-  "version": "1.2.9",
+  "version": "1.2.10",
   "file": "AseaCardAdmin.apk",
   "size": 566370,
-  "sha256": "81613a1bf520e56ca3921b0e811b5e6700c8711c57e9d55320a9875fadc8e24c",
+  "sha256": "3f168999f10d53386e176be2cff665ad9ca1dee4129f75d4369487482d0f0b23",
   "force": false,
-  "notes": "修复装好还一直提示更新（页面版本号与安装包不一致）",
+  "notes": "后台加超时保护和检测连接",
   "server": {
-    "version": "1.2.9",
+    "version": "1.2.10",
     "file": "AseaCardAdminServer.exe",
-    "size": 5788160,
-    "sha256": "aee1f9ebc976cf7ab9b5104b548834fc06f6e4cd4ca03592a00d2a6d1d304c8c"
+    "size": 5790208,
+    "sha256": "892c596e828273f565a389a04344e0f31be1e8869f0c1e366121dd0a019e8ddc"
   }
 }
