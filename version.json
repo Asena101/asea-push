@@ -1,10 +1,10 @@
 {
-  "version": "1.2.9",
+  "version": "1.2.10",
   "min_version": "1.2.0",
   "url": "https://raw.githubusercontent.com/Asena101/asea-push/main/Asea.exe",
-  "notes": "1.2.9 功能卡片改成透明玻璃，背景 4 张动漫图每 25 秒随机切换，压暗层修复。",
-  "sha256": "b87e2e88878326688a7d7136435eeae78c15b678940f93899f176db7628c52a8",
-  "size": 11401216,
+  "notes": "1.2.10 顶部加公告条（可放 notice.txt 自定义，字体加大），公告右侧直接验证卡密。",
+  "sha256": "93dee421ae455d5be5ec6c8f549632b827e567d17a846b0dbad3af571bbf7ccb",
+  "size": 11409920,
   "kill": false,
   "line": 2
 }
