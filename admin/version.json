@@ -1,10 +1,10 @@
 {
-  "version": "1.2.1",
+  "version": "1.2.2",
   "file": "AseaCardAdmin.apk",
   "size": 562274,
-  "sha256": "0a40171b6b52a4537559c926b95afbc587ec9f86905a8b0fd7e585732a85ec00",
+  "sha256": "d831026923dbcb58a10ee1dcf63d0aa2bdc3f73326948120184ed1b92f0ad7ba",
   "force": false,
-  "notes": "透明界面 + 4张随机动漫壁纸（12秒自动换）",
+  "notes": "修复反复提示更新：下载校验+可跳过+自动检查开关",
   "server": {
     "version": "1.2.1",
     "file": "AseaCardAdminServer.exe",
