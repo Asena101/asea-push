@@ -1,14 +1,14 @@
 {
-  "version": "1.2.10",
+  "version": "1.2.11",
   "file": "AseaCardAdmin.apk",
   "size": 566370,
-  "sha256": "3f168999f10d53386e176be2cff665ad9ca1dee4129f75d4369487482d0f0b23",
+  "sha256": "473629eca6f8c8117ebf27d636212be7932f8f9111916265d2156bd657bb4f96",
   "force": false,
-  "notes": "后台加超时保护和检测连接",
+  "notes": "连不上自动切回本机+用本机按钮",
   "server": {
-    "version": "1.2.10",
+    "version": "1.2.11",
     "file": "AseaCardAdminServer.exe",
-    "size": 5790208,
-    "sha256": "892c596e828273f565a389a04344e0f31be1e8869f0c1e366121dd0a019e8ddc"
+    "size": 5791744,
+    "sha256": "df2157a562ee431da11ebcf42e205d01d8e4bc16a0faebdfe51aa299d334e28b"
   }
 }
