@@ -6,9 +6,9 @@
   "force": false,
   "notes": "后台显示本机地区，台账记录生成地",
   "server": {
-    "version": "1.2.1",
+    "version": "1.2.4",
     "file": "AseaCardAdminServer.exe",
-    "size": 5781504,
-    "sha256": "3eaa2edb523b1bb9ad455ef4898e15aec4bec237552867d2e85cb82f46c08d87"
+    "size": 5785088,
+    "sha256": "731d38bf135c2f4cb7ca7c497b3a304cf60d76d4003e7ebe847b9a283d9ce787"
   }
 }
