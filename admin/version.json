@@ -1,14 +1,14 @@
 {
-  "version": "1.2.8",
+  "version": "1.2.9",
   "file": "AseaCardAdmin.apk",
   "size": 566370,
-  "sha256": "aad6a6cdcb33841b12c1ad596dec85e35068cd90773632b1a1f7920b85448fa1",
+  "sha256": "81613a1bf520e56ca3921b0e811b5e6700c8711c57e9d55320a9875fadc8e24c",
   "force": false,
-  "notes": "台账地区只在卡被使用后显示；手机端台账改成卡片式不再挤成竖排",
+  "notes": "修复装好还一直提示更新（页面版本号与安装包不一致）",
   "server": {
-    "version": "1.2.8",
+    "version": "1.2.9",
     "file": "AseaCardAdminServer.exe",
     "size": 5788160,
-    "sha256": "9b358b01ef33e6dae991be544baabe22812f236964ad80113736f6c85df36c33"
+    "sha256": "aee1f9ebc976cf7ab9b5104b548834fc06f6e4cd4ca03592a00d2a6d1d304c8c"
   }
 }
