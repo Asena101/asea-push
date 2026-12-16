@@ -3,8 +3,8 @@
   "file": "AseaCardAdmin.apk",
   "size": 562274,
   "sha256": "428a76c2dde1715a37acf7dc2bb332262235c1f3ba7e99bddf772a73ce73a8f0",
-  "force": false,
-  "notes": "有新版本时打开软件直接弹窗，点「立即更新」就行",
+  "force": true,
+  "notes": "强制更新到 1.2.5：修复登录崩溃、地区显示、打开即弹窗",
   "server": {
     "version": "1.2.4",
     "file": "AseaCardAdminServer.exe",
