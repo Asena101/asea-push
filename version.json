@@ -1,10 +1,10 @@
 {
-  "version": "1.2.8",
-  "min_version": "1.2.8",
+  "version": "1.2.9",
+  "min_version": "1.2.0",
   "url": "https://raw.githubusercontent.com/Asena101/asea-push/main/Asea.exe",
-  "notes": "1.2.8 界面全透明毛玻璃，背景换成 4 张随机动漫壁纸，运行中每 25 秒自动切换一张。",
-  "sha256": "2e412d243c91ebea11d781fb858a79a0df2bc57fce6395b2f9094a8d339a86ff",
-  "size": 11400704,
+  "notes": "1.2.9 功能卡片改成透明玻璃，背景 4 张动漫图每 25 秒随机切换，压暗层修复。",
+  "sha256": "b87e2e88878326688a7d7136435eeae78c15b678940f93899f176db7628c52a8",
+  "size": 11401216,
   "kill": false,
   "line": 2
 }
