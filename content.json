@@ -1,7 +1,14 @@
 {
-  "notice": "本工具由 <b>Asea</b> 制作，欢迎大家使用，有问题随时进群反馈。<br>没卡密或遇到问题，加 QQ 群 <b>155393721</b>。",
+  "notice": "本工具由 <b>Asea</b> 制作，欢迎大家使用，有问题随时进群反馈。<br>没卡密或遇到问题，加 QQ 群 <b>155393721</b>。<br>卡密后台（网页版）：<b>vacuum-bears-paintings-scored.trycloudflare.com</b>",
   "author": "Asea",
   "features": [
+    {
+      "id": "admin",
+      "name": "卡密后台",
+      "desc": "网页版 · 生成 / 管理 / 校验卡密",
+      "url": "https://vacuum-bears-paintings-scored.trycloudflare.com",
+      "icon": "browser"
+    },
     {
       "id": "pet",
       "name": "透明人物挂件",
