@@ -1,14 +1,15 @@
 {
-  "version": "1.2.12",
+  "version": "1.2.13",
   "file": "AseaCardAdmin.apk",
   "size": 566370,
-  "sha256": "b71318d8718cc2f09bb46ccdd6b23b9d44008264c8edd53f04e0a797d2950690",
-  "force": false,
-  "notes": "支持云端部署：http 下也能生成卡密，服务器支持面板端口",
+  "sha256": "0e4a88980d3142246216ac10c0b9cfaf15f3df4d1b4053b731e4adeb34c6da8a",
+  "force": true,
+  "notes": "APP 已停用，请改用网页版",
   "server": {
-    "version": "1.2.12",
+    "version": "1.2.13",
     "file": "AseaCardAdminServer.exe",
-    "size": 5795840,
-    "sha256": "c46d5c02fe75af10a837a6f4c3eaed27feb6072b3a19c66001a8253111243008"
-  }
+    "size": 5797888,
+    "sha256": "6270bb777625e02cf8f8f46111de83ceee497b6e0880b32da4d02371a4e506df"
+  },
+  "web": "https://allergy-conjunction-mods-linux.trycloudflare.com"
 }
