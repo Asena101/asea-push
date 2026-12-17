@@ -1,14 +1,14 @@
 {
-  "version": "1.2.11",
+  "version": "1.2.12",
   "file": "AseaCardAdmin.apk",
   "size": 566370,
-  "sha256": "473629eca6f8c8117ebf27d636212be7932f8f9111916265d2156bd657bb4f96",
+  "sha256": "b71318d8718cc2f09bb46ccdd6b23b9d44008264c8edd53f04e0a797d2950690",
   "force": false,
-  "notes": "连不上自动切回本机+用本机按钮",
+  "notes": "支持云端部署：http 下也能生成卡密，服务器支持面板端口",
   "server": {
-    "version": "1.2.11",
+    "version": "1.2.12",
     "file": "AseaCardAdminServer.exe",
-    "size": 5791744,
-    "sha256": "df2157a562ee431da11ebcf42e205d01d8e4bc16a0faebdfe51aa299d334e28b"
+    "size": 5795840,
+    "sha256": "c46d5c02fe75af10a837a6f4c3eaed27feb6072b3a19c66001a8253111243008"
   }
 }
