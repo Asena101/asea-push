@@ -4,12 +4,12 @@
   "size": 566370,
   "sha256": "0e4a88980d3142246216ac10c0b9cfaf15f3df4d1b4053b731e4adeb34c6da8a",
   "force": true,
-  "notes": "APP 已停用，请改用网页版",
+  "notes": "APP 已停用，请用网页版（网址已更新）",
   "server": {
     "version": "1.2.13",
     "file": "AseaCardAdminServer.exe",
     "size": 5797888,
     "sha256": "6270bb777625e02cf8f8f46111de83ceee497b6e0880b32da4d02371a4e506df"
   },
-  "web": "https://allergy-conjunction-mods-linux.trycloudflare.com"
+  "web": "https://vacuum-bears-paintings-scored.trycloudflare.com"
 }
